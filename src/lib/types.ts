@@ -1,25 +1,25 @@
 export type InviteRequestStatus =
-  | 'PENDING_CONFIRM'
-  | 'CONFIRMED'
-  | 'CONSENTED'
-  | 'SUPPRESSED'
-  | 'EXPIRED';
+  | "PENDING_CONFIRM"
+  | "CONFIRMED"
+  | "CONSENTED"
+  | "SUPPRESSED"
+  | "EXPIRED";
 
-export type TokenType = 'CONFIRM' | 'OPTOUT';
+export type TokenType = "CONFIRM" | "OPTOUT";
 
 export type EventType =
-  | 'REQUEST_CREATED'
-  | 'EMAIL_SENT'
-  | 'CONFIRMED'
-  | 'COC_ACCEPTED'
-  | 'OPTOUT'
-  | 'RATE_LIMITED'
-  | 'SUPPRESSED_BLOCK'
-  | 'TURNSTILE_REJECTED'
-  | 'ERROR'
-  | 'RETENTION_CLEANUP'
-  | 'STATS_REFRESHED'
-  | 'STATS_REFRESH_FAILED';
+  | "REQUEST_CREATED"
+  | "EMAIL_SENT"
+  | "CONFIRMED"
+  | "COC_ACCEPTED"
+  | "OPTOUT"
+  | "RATE_LIMITED"
+  | "SUPPRESSED_BLOCK"
+  | "TURNSTILE_REJECTED"
+  | "ERROR"
+  | "RETENTION_CLEANUP"
+  | "STATS_REFRESHED"
+  | "STATS_REFRESH_FAILED";
 
 export interface Env {
   DB: D1Database;

@@ -1,6 +1,6 @@
-import { marked } from 'marked';
-import { escapeHtml } from './security';
-import type { WorkspaceStats } from './types';
+import { marked } from "marked";
+import { escapeHtml } from "./security";
+import type { WorkspaceStats } from "./types";
 
 interface LayoutInput {
   title: string;
@@ -19,7 +19,7 @@ export function renderLandingPage(input: {
   const lastUpdated = new Date(input.stats.updatedAt).toISOString();
   const statusBanner = input.statusMessage
     ? `<div class="notice">${escapeHtml(input.statusMessage)}</div>`
-    : '';
+    : "";
 
   const body = `
     <main>
@@ -37,8 +37,8 @@ export function renderLandingPage(input: {
         </article>
       </section>
       <p class="meta">Last updated: ${escapeHtml(lastUpdated)}${
-    input.stats.sourceNote ? ` (${escapeHtml(input.stats.sourceNote)})` : ''
-  }</p>
+        input.stats.sourceNote ? ` (${escapeHtml(input.stats.sourceNote)})` : ""
+      }</p>
       <form method="post" action="/api/invite-request">
         <label for="email">Email address</label>
         <input id="email" name="email" type="email" required autocomplete="email" />
@@ -50,16 +50,19 @@ export function renderLandingPage(input: {
   `;
 
   return renderLayout({
-    title: 'Slack Community Invite',
+    title: "Slack Community Invite",
     body,
     analyticsToken: input.analyticsToken,
-    cspNonce: input.cspNonce
+    cspNonce: input.cspNonce,
   });
 }
 
-export function renderGenericSuccessPage(input: { analyticsToken?: string; cspNonce: string }): string {
+export function renderGenericSuccessPage(input: {
+  analyticsToken?: string;
+  cspNonce: string;
+}): string {
   return renderLayout({
-    title: 'Check Your Email',
+    title: "Check Your Email",
     analyticsToken: input.analyticsToken,
     cspNonce: input.cspNonce,
     body: `
@@ -69,7 +72,7 @@ export function renderGenericSuccessPage(input: { analyticsToken?: string; cspNo
         <p>For privacy, we always show this message whether or not an invitation can proceed.</p>
         <a href="/">Back to home</a>
       </main>
-    `
+    `,
   });
 }
 
@@ -82,7 +85,7 @@ export function renderConsentPage(input: {
 }): string {
   const cocHtml = marked.parse(input.cocMarkdown) as string;
   return renderLayout({
-    title: 'Confirm Code of Conduct',
+    title: "Confirm Code of Conduct",
     analyticsToken: input.analyticsToken,
     cspNonce: input.cspNonce,
     body: `
@@ -100,7 +103,7 @@ export function renderConsentPage(input: {
           <button type="submit">Continue to Slack Invite</button>
         </form>
       </main>
-    `
+    `,
   });
 }
 
@@ -110,7 +113,7 @@ export function renderConfirmActionPage(input: {
   cspNonce: string;
 }): string {
   return renderLayout({
-    title: 'Confirm Email Link',
+    title: "Confirm Email Link",
     analyticsToken: input.analyticsToken,
     cspNonce: input.cspNonce,
     body: `
@@ -122,7 +125,7 @@ export function renderConfirmActionPage(input: {
           <button type="submit">Continue</button>
         </form>
       </main>
-    `
+    `,
   });
 }
 
@@ -132,7 +135,7 @@ export function renderOptOutConfirmPage(input: {
   cspNonce: string;
 }): string {
   return renderLayout({
-    title: 'Confirm Opt-out',
+    title: "Confirm Opt-out",
     analyticsToken: input.analyticsToken,
     cspNonce: input.cspNonce,
     body: `
@@ -144,13 +147,16 @@ export function renderOptOutConfirmPage(input: {
           <button type="submit">Confirm Opt-out</button>
         </form>
       </main>
-    `
+    `,
   });
 }
 
-export function renderOptOutSuccessPage(input: { analyticsToken?: string; cspNonce: string }): string {
+export function renderOptOutSuccessPage(input: {
+  analyticsToken?: string;
+  cspNonce: string;
+}): string {
   return renderLayout({
-    title: 'Opt-out confirmed',
+    title: "Opt-out confirmed",
     analyticsToken: input.analyticsToken,
     cspNonce: input.cspNonce,
     body: `
@@ -159,13 +165,16 @@ export function renderOptOutSuccessPage(input: { analyticsToken?: string; cspNon
         <p>We will not send future invite emails to this address unless an administrator removes the suppression.</p>
         <a href="/">Back to home</a>
       </main>
-    `
+    `,
   });
 }
 
-export function renderInvalidTokenPage(input: { analyticsToken?: string; cspNonce: string }): string {
+export function renderInvalidTokenPage(input: {
+  analyticsToken?: string;
+  cspNonce: string;
+}): string {
   return renderLayout({
-    title: 'Invalid or expired link',
+    title: "Invalid or expired link",
     analyticsToken: input.analyticsToken,
     cspNonce: input.cspNonce,
     body: `
@@ -174,13 +183,16 @@ export function renderInvalidTokenPage(input: { analyticsToken?: string; cspNonc
         <p>This link is no longer valid. Please submit a new invite request.</p>
         <a href="/">Back to home</a>
       </main>
-    `
+    `,
   });
 }
 
-export function renderServerErrorPage(input: { analyticsToken?: string; cspNonce: string }): string {
+export function renderServerErrorPage(input: {
+  analyticsToken?: string;
+  cspNonce: string;
+}): string {
   return renderLayout({
-    title: 'Temporary error',
+    title: "Temporary error",
     analyticsToken: input.analyticsToken,
     cspNonce: input.cspNonce,
     body: `
@@ -189,16 +201,16 @@ export function renderServerErrorPage(input: { analyticsToken?: string; cspNonce
         <p>Something went wrong. Please retry in a few minutes.</p>
         <a href="/">Back to home</a>
       </main>
-    `
+    `,
   });
 }
 
 function renderLayout(input: LayoutInput): string {
   const analyticsSnippet = input.analyticsToken
     ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${escapeHtml(
-        input.analyticsToken
+        input.analyticsToken,
       )}","spa":false}'></script>`
-    : '';
+    : "";
 
   return `<!doctype html>
 <html lang="en">
