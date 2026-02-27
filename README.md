@@ -1,4 +1,4 @@
-# Modern Slackin (Cloudflare Workers)
+# Hackie Slack, a modern Slackin using Cloudflare Workers
 
 A modern self-invite gateway for Slack communities, built for Cloudflare Workers.
 
