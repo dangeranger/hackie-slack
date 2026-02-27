@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "modern-slackin",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "modern-slackin",
+      "database_id": "REPLACE_WITH_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ],
+  "vars": {
+    "APP_BASE_URL": "https://slack.example.org",
+    "EMAIL_FROM": "noreply@example.org",
+    "COC_VERSION": "2026-02-16",
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    "ANALYTICS_TOKEN": "",
+    "SLACK_SHARED_INVITE_URL": "https://join.slack.com/t/example/shared_invite/replace-me"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["**/*.md"]
+    }
+  ]
+}

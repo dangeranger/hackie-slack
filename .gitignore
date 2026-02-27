@@ -1,0 +1,7 @@
+node_modules
+.wrangler
+.vscode
+.env
+.dev.vars
+.DS_Store
+coverage
