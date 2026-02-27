@@ -131,6 +131,56 @@ npm test
 npm run deploy
 ```
 
+## Changelog
+
+Generate the changelog from Conventional Commit messages:
+
+```bash
+npm run changelog
+```
+
+Preview without writing to `CHANGELOG.md`:
+
+```bash
+npm run changelog:preview
+```
+
+### Why this format
+
+The generated output follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Common Changelog](https://common-changelog.org/) so release notes stay:
+
+- Consistent and easy to scan over time
+- Focused on user-facing changes instead of internal noise
+- Easy to consume in pull requests and release announcements
+
+### Which commits are included
+
+Changelog generation is based on Conventional Commits and currently groups commit types as:
+
+- `feat` -> `Added`
+- `perf`, `refactor` -> `Changed`
+- `revert` -> `Removed`
+- `fix` -> `Fixed`
+- Commits with security-related content in the body -> `Security`
+
+These types are intentionally skipped from changelog output:
+
+- `docs`
+- `test`
+- `chore`
+- `ci`
+- `build`
+- `style`
+
+Breaking changes are preserved and marked as `**BREAKING**` in entries.
+
+### How to read `CHANGELOG.md`
+
+- `## [Unreleased] - YYYY-MM-DD` is the current unreleased set of changes.
+- Section headers (`Added`, `Changed`, `Removed`, `Fixed`, `Security`) describe change categories.
+- Each bullet is one commit summary, optionally prefixed with scope (for example, `**app:**`).
+- Once release tags are added (for example, `v0.2.0`), changelog sections naturally split by tag history and `Unreleased` contains only commits after the latest tag.
+
 ## Notes
 
 - This is intentionally single-workspace in v1.
