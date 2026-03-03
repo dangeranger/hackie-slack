@@ -155,30 +155,33 @@ The generated output follows [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ### Which commits are included
 
-Changelog generation is based on Conventional Commits and currently groups commit types as:
+Changelog generation is based on Conventional Commits and provides:
+
+Curated summary sections are produced for:
 
 - `feat` -> `Added`
 - `perf`, `refactor` -> `Changed`
 - `revert` -> `Removed`
 - `fix` -> `Fixed`
+- `docs` -> `Documentation`
+- `chore` -> `Chores`
 - Commits with security-related content in the body -> `Security`
 
-These types are intentionally skipped from changelog output:
+Each release also includes a `### Changelog` section with the full commit list for the release range:
 
-- `docs`
-- `test`
-- `chore`
-- `ci`
-- `build`
-- `style`
+- Full-list entries use this format: `- [#123] <commit-subject> @<committer-id>`
+- `[#123]` appears only if a PR/issue reference exists in the commit message.
+- `<committer-id>` is derived from GitHub noreply author email when available.
+- Types such as `test`, `ci`, `build`, `style`, and other conventional types are included in the full list even when omitted from curated summary sections.
 
-Breaking changes are preserved and marked as `**BREAKING**` in entries.
+Breaking changes are preserved and marked as `**BREAKING**` in summary entries.
 
 ### How to read `CHANGELOG.md`
 
 - `## [Unreleased] - YYYY-MM-DD` is the current unreleased set of changes.
-- Section headers (`Added`, `Changed`, `Removed`, `Fixed`, `Security`) describe change categories.
+- Section headers (`Added`, `Changed`, `Removed`, `Fixed`, `Documentation`, `Chores`, `Security`) describe change categories.
 - Each bullet is one commit summary, optionally prefixed with scope (for example, `**app:**`).
+- `### Changelog` includes the compare link plus the full commit list for that release block.
 - Once release tags are added (for example, `v0.2.0`), changelog sections naturally split by tag history and `Unreleased` contains only commits after the latest tag.
 
 ## Notes
